@@ -1,0 +1,196 @@
+.preview-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-primary);
+  padding: 24px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preview-area.preview-empty {
+  padding: 32px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(38, 128, 235, 0.06) 0%, transparent 60%),
+    var(--color-bg-primary);
+}
+
+.preview-canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-frame {
+  position: relative;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  background: #0a0a0a;
+  transition: box-shadow var(--transition-normal), outline var(--transition-fast);
+}
+
+.preview-frame.drag-over {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--color-accent-subtle), var(--shadow-lg);
+}
+
+.preview-frame.analyzing {
+  pointer-events: none;
+}
+
+.preview-image {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.analyzing-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+.analyzing-pulse {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(38, 128, 235, 0.25);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Premium Grid Overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid-overlay-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.08) 100%);
+  pointer-events: none;
+}
+
+.grid-overlay-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.safe-region {
+  fill: var(--color-safe-region);
+  stroke: rgba(120, 187, 255, 0.15);
+  stroke-width: 0.3;
+  stroke-dasharray: 1.5 1.5;
+}
+
+.safe-region-fill {
+  opacity: 0.6;
+}
+
+.grid-line {
+  stroke: var(--color-grid-line);
+  stroke-width: 0.35;
+  vector-effect: non-scaling-stroke;
+}
+
+.grid-line.grid-edge {
+  stroke: var(--color-grid-line-strong);
+  stroke-width: 0.5;
+}
+
+.grid-line.grid-row {
+  stroke: rgba(120, 187, 255, 0.14);
+  stroke-width: 0.3;
+  stroke-dasharray: 2 2;
+}
+
+.center-line {
+  stroke: var(--color-center-line);
+  stroke-width: 0.45;
+  stroke-dasharray: 3 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.center-dot {
+  fill: var(--color-center-line);
+  opacity: 0.8;
+}
+
+.margin-guide {
+  stroke: var(--color-margin-guide);
+  vector-effect: non-scaling-stroke;
+}
+
+.margin-guide.margin-v {
+  stroke-width: 0.5;
+  stroke-dasharray: 4 2;
+}
+
+.margin-guide.margin-h {
+  stroke-width: 0.45;
+  stroke-dasharray: 4 2;
+}
+
+.margin-corner line {
+  stroke: var(--color-margin-guide);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.alignment-guide {
+  stroke: var(--color-alignment-guide);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.5 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.column-highlight {
+  fill: rgba(120, 187, 255, 0.03);
+}
+
+.grid-column-label {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(6px);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 960px) {
+  .preview-area {
+    min-height: 50vh;
+    padding: 16px;
+  }
+}

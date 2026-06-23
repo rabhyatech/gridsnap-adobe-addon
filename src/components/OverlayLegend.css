@@ -1,0 +1,71 @@
+.overlay-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.legend-swatch.legend-grid {
+  background: var(--color-grid-line-strong);
+}
+
+.legend-swatch.legend-center {
+  background: var(--color-center-line);
+}
+
+.legend-swatch.legend-margin {
+  background: var(--color-margin-guide);
+}
+
+.legend-swatch.legend-align {
+  background: var(--color-alignment-guide);
+}
+
+.legend-meta {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .overlay-legend {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
